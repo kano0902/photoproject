@@ -66,8 +66,15 @@
                 <!-- ログイン中のメニュー-->
                 <li><a href="{% url 'photo:mypage' %}"
                        class="text-white">マイページ</a></li>
-                <li><a href="{% url 'accounts:logout' %}"
-                       class="text-white">ログアウト</a></li>
+                <li>
+<form id="logout-form" action="{% url 'accounts:logout' %}" method="post" style="display:none;">
+    {% csrf_token %}
+</form>
+ 
+  <a href="#" class="text-white" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+    ログアウト
+</a>
+</li>
                 <li><a href="{% url 'password_reset' %}"
                        class="text-white">パスワードのリセット</a></li>
                 <li><a href="mailto:admin@example.com"
